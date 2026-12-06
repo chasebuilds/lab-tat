@@ -1,0 +1,2312 @@
+{
+  "tool": "lab-tat",
+  "version": "0.1.0",
+  "note": "All data is synthetic. Targets are local policy examples, not accreditation requirements.",
+  "policy": "Example local TAT policy",
+  "basis": "total",
+  "totals": {
+    "rows": 3616,
+    "usable": 3569,
+    "cancelled": 16,
+    "flagged_rows": 37,
+    "issues": 37,
+    "errors": 33,
+    "warnings": 4,
+    "within_target": 3354,
+    "with_target": 3569,
+    "pct_within": 94.0,
+    "outliers": 40,
+    "first_day": "2026-01-05",
+    "last_day": "2026-02-08"
+  },
+  "rules": {
+    "LT001": {
+      "severity": "error",
+      "title": "Duplicate accession",
+      "count": 3
+    },
+    "LT002": {
+      "severity": "error",
+      "title": "Collected before ordered",
+      "count": 3
+    },
+    "LT003": {
+      "severity": "error",
+      "title": "Received before collected",
+      "count": 3
+    },
+    "LT004": {
+      "severity": "error",
+      "title": "Verified before received",
+      "count": 2
+    },
+    "LT005": {
+      "severity": "error",
+      "title": "Missing required timestamp",
+      "count": 4
+    },
+    "LT006": {
+      "severity": "error",
+      "title": "Timestamp in the future",
+      "count": 3
+    },
+    "LT007": {
+      "severity": "error",
+      "title": "Unknown test code",
+      "count": 3
+    },
+    "LT008": {
+      "severity": "error",
+      "title": "Unknown location",
+      "count": 2
+    },
+    "LT009": {
+      "severity": "error",
+      "title": "Priority not allowed",
+      "count": 3
+    },
+    "LT010": {
+      "severity": "error",
+      "title": "Unreadable value",
+      "count": 3
+    },
+    "LT011": {
+      "severity": "warning",
+      "title": "Critical result without call time",
+      "count": 4
+    },
+    "LT012": {
+      "severity": "error",
+      "title": "Implausible interval",
+      "count": 2
+    },
+    "LT013": {
+      "severity": "error",
+      "title": "Cancelled specimen with a result",
+      "count": 2
+    }
+  },
+  "overall": {
+    "order_to_collect": {
+      "median": 18.0,
+      "p90": 58.0,
+      "p95": 71.6
+    },
+    "transport": {
+      "median": 18.0,
+      "p90": 39.0,
+      "p95": 47.0
+    },
+    "in_lab": {
+      "median": 44.0,
+      "p90": 88.0,
+      "p95": 102.0
+    },
+    "total": {
+      "median": 96.0,
+      "p90": 163.0,
+      "p95": 183.0
+    }
+  },
+  "breakdowns": {
+    "test": [
+      {
+        "key": "TROP",
+        "n": 570,
+        "order_to_collect": {
+          "median": 11.0,
+          "p90": 51.0,
+          "p95": 62.1
+        },
+        "transport": {
+          "median": 9.0,
+          "p90": 32.0,
+          "p95": 41.0
+        },
+        "in_lab": {
+          "median": 27.5,
+          "p90": 66.0,
+          "p95": 79.0
+        },
+        "total": {
+          "median": 48.0,
+          "p90": 139.0,
+          "p95": 157.1
+        }
+      },
+      {
+        "key": "BMP",
+        "n": 905,
+        "order_to_collect": {
+          "median": 20.0,
+          "p90": 62.6,
+          "p95": 79.0
+        },
+        "transport": {
+          "median": 20.0,
+          "p90": 40.0,
+          "p95": 46.8
+        },
+        "in_lab": {
+          "median": 53.0,
+          "p90": 98.6,
+          "p95": 120.0
+        },
+        "total": {
+          "median": 111.0,
+          "p90": 178.6,
+          "p95": 201.8
+        }
+      },
+      {
+        "key": "CBC",
+        "n": 1011,
+        "order_to_collect": {
+          "median": 20.0,
+          "p90": 59.0,
+          "p95": 74.0
+        },
+        "transport": {
+          "median": 20.0,
+          "p90": 38.0,
+          "p95": 47.0
+        },
+        "in_lab": {
+          "median": 39.0,
+          "p90": 72.0,
+          "p95": 82.0
+        },
+        "total": {
+          "median": 95.0,
+          "p90": 147.0,
+          "p95": 167.0
+        }
+      },
+      {
+        "key": "LACT",
+        "n": 320,
+        "order_to_collect": {
+          "median": 13.0,
+          "p90": 51.0,
+          "p95": 58.2
+        },
+        "transport": {
+          "median": 10.0,
+          "p90": 29.0,
+          "p95": 36.0
+        },
+        "in_lab": {
+          "median": 26.5,
+          "p90": 74.0,
+          "p95": 84.1
+        },
+        "total": {
+          "median": 48.0,
+          "p90": 140.1,
+          "p95": 163.1
+        }
+      },
+      {
+        "key": "INR",
+        "n": 411,
+        "order_to_collect": {
+          "median": 23.0,
+          "p90": 60.0,
+          "p95": 69.0
+        },
+        "transport": {
+          "median": 22.0,
+          "p90": 43.0,
+          "p95": 51.5
+        },
+        "in_lab": {
+          "median": 57.0,
+          "p90": 107.0,
+          "p95": 121.5
+        },
+        "total": {
+          "median": 116.0,
+          "p90": 175.0,
+          "p95": 199.5
+        }
+      },
+      {
+        "key": "UA",
+        "n": 352,
+        "order_to_collect": {
+          "median": 22.0,
+          "p90": 55.0,
+          "p95": 73.0
+        },
+        "transport": {
+          "median": 26.0,
+          "p90": 45.0,
+          "p95": 54.0
+        },
+        "in_lab": {
+          "median": 61.0,
+          "p90": 96.0,
+          "p95": 106.4
+        },
+        "total": {
+          "median": 117.0,
+          "p90": 167.9,
+          "p95": 191.4
+        }
+      }
+    ],
+    "priority": [
+      {
+        "key": "STAT",
+        "n": 1359,
+        "order_to_collect": {
+          "median": 10.0,
+          "p90": 20.0,
+          "p95": 26.0
+        },
+        "transport": {
+          "median": 7.0,
+          "p90": 13.0,
+          "p95": 17.0
+        },
+        "in_lab": {
+          "median": 22.0,
+          "p90": 36.0,
+          "p95": 41.0
+        },
+        "total": {
+          "median": 41.0,
+          "p90": 61.0,
+          "p95": 72.0
+        }
+      },
+      {
+        "key": "ROUTINE",
+        "n": 2210,
+        "order_to_collect": {
+          "median": 31.0,
+          "p90": 68.0,
+          "p95": 81.0
+        },
+        "transport": {
+          "median": 25.0,
+          "p90": 44.0,
+          "p95": 52.0
+        },
+        "in_lab": {
+          "median": 59.0,
+          "p90": 97.0,
+          "p95": 112.6
+        },
+        "total": {
+          "median": 122.0,
+          "p90": 176.0,
+          "p95": 198.0
+        }
+      }
+    ],
+    "location": [
+      {
+        "key": "ED",
+        "n": 1010,
+        "order_to_collect": {
+          "median": 10.0,
+          "p90": 26.0,
+          "p95": 33.0
+        },
+        "transport": {
+          "median": 7.0,
+          "p90": 19.0,
+          "p95": 26.0
+        },
+        "in_lab": {
+          "median": 24.0,
+          "p90": 63.1,
+          "p95": 79.0
+        },
+        "total": {
+          "median": 41.0,
+          "p90": 110.1,
+          "p95": 128.0
+        }
+      },
+      {
+        "key": "ICU",
+        "n": 507,
+        "order_to_collect": {
+          "median": 13.0,
+          "p90": 36.0,
+          "p95": 47.0
+        },
+        "transport": {
+          "median": 10.0,
+          "p90": 24.0,
+          "p95": 29.7
+        },
+        "in_lab": {
+          "median": 26.0,
+          "p90": 65.8,
+          "p95": 83.4
+        },
+        "total": {
+          "median": 48.0,
+          "p90": 121.0,
+          "p95": 139.7
+        }
+      },
+      {
+        "key": "MED",
+        "n": 787,
+        "order_to_collect": {
+          "median": 43.0,
+          "p90": 78.0,
+          "p95": 89.0
+        },
+        "transport": {
+          "median": 23.0,
+          "p90": 41.0,
+          "p95": 46.0
+        },
+        "in_lab": {
+          "median": 56.0,
+          "p90": 96.0,
+          "p95": 108.4
+        },
+        "total": {
+          "median": 130.0,
+          "p90": 188.0,
+          "p95": 209.7
+        }
+      },
+      {
+        "key": "SURG",
+        "n": 543,
+        "order_to_collect": {
+          "median": 43.0,
+          "p90": 79.0,
+          "p95": 93.8
+        },
+        "transport": {
+          "median": 24.0,
+          "p90": 40.8,
+          "p95": 48.9
+        },
+        "in_lab": {
+          "median": 55.0,
+          "p90": 97.8,
+          "p95": 116.8
+        },
+        "total": {
+          "median": 131.0,
+          "p90": 187.8,
+          "p95": 206.7
+        }
+      },
+      {
+        "key": "OPD",
+        "n": 722,
+        "order_to_collect": {
+          "median": 15.0,
+          "p90": 27.0,
+          "p95": 34.0
+        },
+        "transport": {
+          "median": 30.0,
+          "p90": 50.9,
+          "p95": 59.0
+        },
+        "in_lab": {
+          "median": 57.0,
+          "p90": 94.9,
+          "p95": 109.0
+        },
+        "total": {
+          "median": 107.0,
+          "p90": 149.0,
+          "p95": 163.0
+        }
+      }
+    ],
+    "shift": [
+      {
+        "key": "day",
+        "n": 1672,
+        "order_to_collect": {
+          "median": 17.0,
+          "p90": 55.0,
+          "p95": 68.0
+        },
+        "transport": {
+          "median": 21.0,
+          "p90": 40.0,
+          "p95": 48.5
+        },
+        "in_lab": {
+          "median": 47.0,
+          "p90": 91.0,
+          "p95": 107.0
+        },
+        "total": {
+          "median": 101.0,
+          "p90": 160.9,
+          "p95": 179.0
+        }
+      },
+      {
+        "key": "evening",
+        "n": 1065,
+        "order_to_collect": {
+          "median": 16.0,
+          "p90": 53.0,
+          "p95": 66.0
+        },
+        "transport": {
+          "median": 14.0,
+          "p90": 37.0,
+          "p95": 47.0
+        },
+        "in_lab": {
+          "median": 38.0,
+          "p90": 86.0,
+          "p95": 96.0
+        },
+        "total": {
+          "median": 79.0,
+          "p90": 157.0,
+          "p95": 181.0
+        }
+      },
+      {
+        "key": "night",
+        "n": 832,
+        "order_to_collect": {
+          "median": 28.0,
+          "p90": 68.0,
+          "p95": 84.5
+        },
+        "transport": {
+          "median": 17.0,
+          "p90": 38.0,
+          "p95": 44.0
+        },
+        "in_lab": {
+          "median": 42.5,
+          "p90": 85.0,
+          "p95": 97.5
+        },
+        "total": {
+          "median": 104.0,
+          "p90": 169.0,
+          "p95": 195.0
+        }
+      }
+    ],
+    "hour": [
+      {
+        "key": "00",
+        "n": 39,
+        "order_to_collect": {
+          "median": 18.0,
+          "p90": 51.0,
+          "p95": 67.4
+        },
+        "transport": {
+          "median": 17.0,
+          "p90": 39.0,
+          "p95": 49.6
+        },
+        "in_lab": {
+          "median": 30.0,
+          "p90": 77.4,
+          "p95": 99.1
+        },
+        "total": {
+          "median": 73.0,
+          "p90": 171.4,
+          "p95": 186.7
+        }
+      },
+      {
+        "key": "01",
+        "n": 59,
+        "order_to_collect": {
+          "median": 16.0,
+          "p90": 55.4,
+          "p95": 66.1
+        },
+        "transport": {
+          "median": 11.0,
+          "p90": 34.0,
+          "p95": 50.1
+        },
+        "in_lab": {
+          "median": 31.0,
+          "p90": 70.8,
+          "p95": 77.7
+        },
+        "total": {
+          "median": 78.0,
+          "p90": 157.2,
+          "p95": 167.0
+        }
+      },
+      {
+        "key": "02",
+        "n": 48,
+        "order_to_collect": {
+          "median": 14.0,
+          "p90": 52.6,
+          "p95": 60.6
+        },
+        "transport": {
+          "median": 9.0,
+          "p90": 35.1,
+          "p95": 47.9
+        },
+        "in_lab": {
+          "median": 29.0,
+          "p90": 76.0,
+          "p95": 79.6
+        },
+        "total": {
+          "median": 55.5,
+          "p90": 145.8,
+          "p95": 181.5
+        }
+      },
+      {
+        "key": "03",
+        "n": 52,
+        "order_to_collect": {
+          "median": 16.5,
+          "p90": 58.9,
+          "p95": 82.2
+        },
+        "transport": {
+          "median": 13.0,
+          "p90": 27.8,
+          "p95": 32.5
+        },
+        "in_lab": {
+          "median": 41.0,
+          "p90": 84.6,
+          "p95": 94.8
+        },
+        "total": {
+          "median": 78.5,
+          "p90": 164.3,
+          "p95": 183.9
+        }
+      },
+      {
+        "key": "04",
+        "n": 90,
+        "order_to_collect": {
+          "median": 28.5,
+          "p90": 74.0,
+          "p95": 91.5
+        },
+        "transport": {
+          "median": 16.0,
+          "p90": 39.1,
+          "p95": 45.5
+        },
+        "in_lab": {
+          "median": 44.0,
+          "p90": 90.1,
+          "p95": 96.5
+        },
+        "total": {
+          "median": 114.0,
+          "p90": 168.2,
+          "p95": 188.0
+        }
+      },
+      {
+        "key": "05",
+        "n": 206,
+        "order_to_collect": {
+          "median": 37.0,
+          "p90": 71.0,
+          "p95": 82.0
+        },
+        "transport": {
+          "median": 19.0,
+          "p90": 36.0,
+          "p95": 39.8
+        },
+        "in_lab": {
+          "median": 48.0,
+          "p90": 86.0,
+          "p95": 95.8
+        },
+        "total": {
+          "median": 115.0,
+          "p90": 167.5,
+          "p95": 190.2
+        }
+      },
+      {
+        "key": "06",
+        "n": 262,
+        "order_to_collect": {
+          "median": 33.5,
+          "p90": 70.8,
+          "p95": 88.0
+        },
+        "transport": {
+          "median": 20.0,
+          "p90": 39.0,
+          "p95": 43.0
+        },
+        "in_lab": {
+          "median": 47.0,
+          "p90": 84.9,
+          "p95": 108.7
+        },
+        "total": {
+          "median": 114.0,
+          "p90": 172.9,
+          "p95": 212.0
+        }
+      },
+      {
+        "key": "07",
+        "n": 255,
+        "order_to_collect": {
+          "median": 23.0,
+          "p90": 59.0,
+          "p95": 73.6
+        },
+        "transport": {
+          "median": 21.0,
+          "p90": 37.6,
+          "p95": 43.3
+        },
+        "in_lab": {
+          "median": 52.0,
+          "p90": 99.6,
+          "p95": 116.6
+        },
+        "total": {
+          "median": 109.0,
+          "p90": 169.8,
+          "p95": 191.2
+        }
+      },
+      {
+        "key": "08",
+        "n": 225,
+        "order_to_collect": {
+          "median": 18.0,
+          "p90": 57.6,
+          "p95": 65.8
+        },
+        "transport": {
+          "median": 23.0,
+          "p90": 40.0,
+          "p95": 47.8
+        },
+        "in_lab": {
+          "median": 49.0,
+          "p90": 93.6,
+          "p95": 106.8
+        },
+        "total": {
+          "median": 106.0,
+          "p90": 162.2,
+          "p95": 178.8
+        }
+      },
+      {
+        "key": "09",
+        "n": 216,
+        "order_to_collect": {
+          "median": 16.0,
+          "p90": 51.5,
+          "p95": 61.5
+        },
+        "transport": {
+          "median": 21.0,
+          "p90": 45.0,
+          "p95": 52.5
+        },
+        "in_lab": {
+          "median": 46.5,
+          "p90": 87.5,
+          "p95": 97.0
+        },
+        "total": {
+          "median": 100.5,
+          "p90": 153.0,
+          "p95": 166.8
+        }
+      },
+      {
+        "key": "10",
+        "n": 249,
+        "order_to_collect": {
+          "median": 17.0,
+          "p90": 55.0,
+          "p95": 70.6
+        },
+        "transport": {
+          "median": 22.0,
+          "p90": 42.2,
+          "p95": 53.0
+        },
+        "in_lab": {
+          "median": 46.0,
+          "p90": 78.0,
+          "p95": 90.0
+        },
+        "total": {
+          "median": 102.0,
+          "p90": 153.0,
+          "p95": 172.0
+        }
+      },
+      {
+        "key": "11",
+        "n": 209,
+        "order_to_collect": {
+          "median": 17.0,
+          "p90": 49.0,
+          "p95": 67.2
+        },
+        "transport": {
+          "median": 20.0,
+          "p90": 39.2,
+          "p95": 48.8
+        },
+        "in_lab": {
+          "median": 46.0,
+          "p90": 97.2,
+          "p95": 108.6
+        },
+        "total": {
+          "median": 96.0,
+          "p90": 167.2,
+          "p95": 183.4
+        }
+      },
+      {
+        "key": "12",
+        "n": 155,
+        "order_to_collect": {
+          "median": 16.0,
+          "p90": 51.0,
+          "p95": 69.6
+        },
+        "transport": {
+          "median": 18.0,
+          "p90": 38.6,
+          "p95": 45.0
+        },
+        "in_lab": {
+          "median": 40.0,
+          "p90": 83.6,
+          "p95": 91.9
+        },
+        "total": {
+          "median": 93.0,
+          "p90": 153.8,
+          "p95": 170.0
+        }
+      },
+      {
+        "key": "13",
+        "n": 156,
+        "order_to_collect": {
+          "median": 15.0,
+          "p90": 39.5,
+          "p95": 61.0
+        },
+        "transport": {
+          "median": 18.0,
+          "p90": 37.5,
+          "p95": 41.0
+        },
+        "in_lab": {
+          "median": 45.5,
+          "p90": 93.0,
+          "p95": 104.8
+        },
+        "total": {
+          "median": 88.0,
+          "p90": 151.0,
+          "p95": 177.8
+        }
+      },
+      {
+        "key": "14",
+        "n": 207,
+        "order_to_collect": {
+          "median": 17.0,
+          "p90": 57.4,
+          "p95": 72.4
+        },
+        "transport": {
+          "median": 20.0,
+          "p90": 40.0,
+          "p95": 47.4
+        },
+        "in_lab": {
+          "median": 47.0,
+          "p90": 91.2,
+          "p95": 109.7
+        },
+        "total": {
+          "median": 100.0,
+          "p90": 155.8,
+          "p95": 173.4
+        }
+      },
+      {
+        "key": "15",
+        "n": 188,
+        "order_to_collect": {
+          "median": 18.0,
+          "p90": 51.3,
+          "p95": 73.7
+        },
+        "transport": {
+          "median": 18.0,
+          "p90": 39.9,
+          "p95": 49.0
+        },
+        "in_lab": {
+          "median": 42.5,
+          "p90": 94.0,
+          "p95": 104.0
+        },
+        "total": {
+          "median": 95.0,
+          "p90": 160.2,
+          "p95": 181.7
+        }
+      },
+      {
+        "key": "16",
+        "n": 181,
+        "order_to_collect": {
+          "median": 15.0,
+          "p90": 48.0,
+          "p95": 61.0
+        },
+        "transport": {
+          "median": 18.0,
+          "p90": 42.0,
+          "p95": 50.0
+        },
+        "in_lab": {
+          "median": 42.0,
+          "p90": 86.0,
+          "p95": 93.0
+        },
+        "total": {
+          "median": 91.0,
+          "p90": 153.0,
+          "p95": 169.0
+        }
+      },
+      {
+        "key": "17",
+        "n": 173,
+        "order_to_collect": {
+          "median": 13.0,
+          "p90": 44.0,
+          "p95": 54.2
+        },
+        "transport": {
+          "median": 12.0,
+          "p90": 36.0,
+          "p95": 45.8
+        },
+        "in_lab": {
+          "median": 33.0,
+          "p90": 76.6,
+          "p95": 95.4
+        },
+        "total": {
+          "median": 59.0,
+          "p90": 143.8,
+          "p95": 168.4
+        }
+      },
+      {
+        "key": "18",
+        "n": 128,
+        "order_to_collect": {
+          "median": 17.0,
+          "p90": 56.3,
+          "p95": 66.7
+        },
+        "transport": {
+          "median": 12.0,
+          "p90": 34.6,
+          "p95": 41.7
+        },
+        "in_lab": {
+          "median": 34.5,
+          "p90": 80.0,
+          "p95": 93.5
+        },
+        "total": {
+          "median": 64.5,
+          "p90": 163.5,
+          "p95": 182.3
+        }
+      },
+      {
+        "key": "19",
+        "n": 128,
+        "order_to_collect": {
+          "median": 19.0,
+          "p90": 59.3,
+          "p95": 67.7
+        },
+        "transport": {
+          "median": 12.0,
+          "p90": 30.0,
+          "p95": 38.0
+        },
+        "in_lab": {
+          "median": 33.0,
+          "p90": 85.6,
+          "p95": 94.3
+        },
+        "total": {
+          "median": 60.0,
+          "p90": 157.3,
+          "p95": 181.0
+        }
+      },
+      {
+        "key": "20",
+        "n": 105,
+        "order_to_collect": {
+          "median": 21.0,
+          "p90": 58.2,
+          "p95": 73.6
+        },
+        "transport": {
+          "median": 14.0,
+          "p90": 36.6,
+          "p95": 47.8
+        },
+        "in_lab": {
+          "median": 42.0,
+          "p90": 86.6,
+          "p95": 96.0
+        },
+        "total": {
+          "median": 87.0,
+          "p90": 162.2,
+          "p95": 171.6
+        }
+      },
+      {
+        "key": "21",
+        "n": 87,
+        "order_to_collect": {
+          "median": 12.0,
+          "p90": 39.0,
+          "p95": 64.1
+        },
+        "transport": {
+          "median": 9.0,
+          "p90": 29.6,
+          "p95": 37.4
+        },
+        "in_lab": {
+          "median": 34.0,
+          "p90": 78.6,
+          "p95": 92.4
+        },
+        "total": {
+          "median": 55.0,
+          "p90": 161.4,
+          "p95": 185.9
+        }
+      },
+      {
+        "key": "22",
+        "n": 75,
+        "order_to_collect": {
+          "median": 15.0,
+          "p90": 51.6,
+          "p95": 62.3
+        },
+        "transport": {
+          "median": 11.0,
+          "p90": 33.0,
+          "p95": 42.3
+        },
+        "in_lab": {
+          "median": 37.0,
+          "p90": 90.0,
+          "p95": 109.3
+        },
+        "total": {
+          "median": 58.0,
+          "p90": 157.0,
+          "p95": 185.0
+        }
+      },
+      {
+        "key": "23",
+        "n": 76,
+        "order_to_collect": {
+          "median": 12.0,
+          "p90": 57.0,
+          "p95": 75.8
+        },
+        "transport": {
+          "median": 11.5,
+          "p90": 37.0,
+          "p95": 40.0
+        },
+        "in_lab": {
+          "median": 31.0,
+          "p90": 89.0,
+          "p95": 93.8
+        },
+        "total": {
+          "median": 69.5,
+          "p90": 154.5,
+          "p95": 187.0
+        }
+      }
+    ]
+  },
+  "targets": [
+    {
+      "test": "TROP",
+      "priority": "STAT",
+      "target": 60.0,
+      "n": 387,
+      "within": 341,
+      "pct": 88.1
+    },
+    {
+      "test": "TROP",
+      "priority": "ROUTINE",
+      "target": 240.0,
+      "n": 183,
+      "within": 183,
+      "pct": 100.0
+    },
+    {
+      "test": "BMP",
+      "priority": "STAT",
+      "target": 60.0,
+      "n": 323,
+      "within": 276,
+      "pct": 85.4
+    },
+    {
+      "test": "BMP",
+      "priority": "ROUTINE",
+      "target": 240.0,
+      "n": 582,
+      "within": 571,
+      "pct": 98.1
+    },
+    {
+      "test": "CBC",
+      "priority": "STAT",
+      "target": 60.0,
+      "n": 341,
+      "within": 324,
+      "pct": 95.0
+    },
+    {
+      "test": "CBC",
+      "priority": "ROUTINE",
+      "target": 240.0,
+      "n": 670,
+      "within": 668,
+      "pct": 99.7
+    },
+    {
+      "test": "LACT",
+      "priority": "STAT",
+      "target": 45.0,
+      "n": 198,
+      "within": 145,
+      "pct": 73.2
+    },
+    {
+      "test": "LACT",
+      "priority": "ROUTINE",
+      "target": 180.0,
+      "n": 122,
+      "within": 114,
+      "pct": 93.4
+    },
+    {
+      "test": "INR",
+      "priority": "STAT",
+      "target": 60.0,
+      "n": 110,
+      "within": 83,
+      "pct": 75.5
+    },
+    {
+      "test": "INR",
+      "priority": "ROUTINE",
+      "target": 240.0,
+      "n": 301,
+      "within": 298,
+      "pct": 99.0
+    },
+    {
+      "test": "UA",
+      "priority": "ROUTINE",
+      "target": 240.0,
+      "n": 352,
+      "within": 351,
+      "pct": 99.7
+    }
+  ],
+  "target_locations": [
+    {
+      "location": "ED",
+      "priority": "STAT",
+      "n": 787,
+      "within": 722,
+      "pct": 91.7
+    },
+    {
+      "location": "ED",
+      "priority": "ROUTINE",
+      "n": 223,
+      "within": 223,
+      "pct": 100.0
+    },
+    {
+      "location": "ICU",
+      "priority": "STAT",
+      "n": 364,
+      "within": 309,
+      "pct": 84.9
+    },
+    {
+      "location": "ICU",
+      "priority": "ROUTINE",
+      "n": 143,
+      "within": 142,
+      "pct": 99.3
+    },
+    {
+      "location": "MED",
+      "priority": "STAT",
+      "n": 107,
+      "within": 78,
+      "pct": 72.9
+    },
+    {
+      "location": "MED",
+      "priority": "ROUTINE",
+      "n": 680,
+      "within": 670,
+      "pct": 98.5
+    },
+    {
+      "location": "SURG",
+      "priority": "STAT",
+      "n": 83,
+      "within": 46,
+      "pct": 55.4
+    },
+    {
+      "location": "SURG",
+      "priority": "ROUTINE",
+      "n": 460,
+      "within": 448,
+      "pct": 97.4
+    },
+    {
+      "location": "OPD",
+      "priority": "STAT",
+      "n": 18,
+      "within": 14,
+      "pct": 77.8
+    },
+    {
+      "location": "OPD",
+      "priority": "ROUTINE",
+      "n": 704,
+      "within": 702,
+      "pct": 99.7
+    }
+  ],
+  "target_shifts": [
+    {
+      "shift": "day",
+      "priority": "STAT",
+      "n": 515,
+      "within": 453,
+      "pct": 88.0
+    },
+    {
+      "shift": "day",
+      "priority": "ROUTINE",
+      "n": 1157,
+      "within": 1147,
+      "pct": 99.1
+    },
+    {
+      "shift": "evening",
+      "priority": "STAT",
+      "n": 507,
+      "within": 447,
+      "pct": 88.2
+    },
+    {
+      "shift": "evening",
+      "priority": "ROUTINE",
+      "n": 558,
+      "within": 550,
+      "pct": 98.6
+    },
+    {
+      "shift": "night",
+      "priority": "STAT",
+      "n": 337,
+      "within": 269,
+      "pct": 79.8
+    },
+    {
+      "shift": "night",
+      "priority": "ROUTINE",
+      "n": 495,
+      "within": 488,
+      "pct": 98.6
+    }
+  ],
+  "bottlenecks": [
+    {
+      "test": "LACT",
+      "location": "ICU",
+      "n": 127,
+      "misses": 35,
+      "miss_pct": 27.6,
+      "driver": "in_lab",
+      "driver_pct": 37.1,
+      "by": {
+        "order_to_collect": 11,
+        "transport": 11,
+        "in_lab": 13
+      }
+    },
+    {
+      "test": "TROP",
+      "location": "ED",
+      "n": 377,
+      "misses": 35,
+      "miss_pct": 9.3,
+      "driver": "transport",
+      "driver_pct": 60.0,
+      "by": {
+        "order_to_collect": 0,
+        "transport": 21,
+        "in_lab": 14
+      }
+    },
+    {
+      "test": "BMP",
+      "location": "SURG",
+      "n": 155,
+      "misses": 21,
+      "miss_pct": 13.5,
+      "driver": "order_to_collect",
+      "driver_pct": 81.0,
+      "by": {
+        "order_to_collect": 17,
+        "transport": 0,
+        "in_lab": 4
+      }
+    },
+    {
+      "test": "LACT",
+      "location": "ED",
+      "n": 128,
+      "misses": 17,
+      "miss_pct": 13.3,
+      "driver": "in_lab",
+      "driver_pct": 70.6,
+      "by": {
+        "order_to_collect": 5,
+        "transport": 0,
+        "in_lab": 12
+      }
+    },
+    {
+      "test": "BMP",
+      "location": "MED",
+      "n": 252,
+      "misses": 16,
+      "miss_pct": 6.3,
+      "driver": "order_to_collect",
+      "driver_pct": 56.2,
+      "by": {
+        "order_to_collect": 9,
+        "transport": 3,
+        "in_lab": 4
+      }
+    },
+    {
+      "test": "INR",
+      "location": "SURG",
+      "n": 99,
+      "misses": 11,
+      "miss_pct": 11.1,
+      "driver": "order_to_collect",
+      "driver_pct": 72.7,
+      "by": {
+        "order_to_collect": 8,
+        "transport": 0,
+        "in_lab": 3
+      }
+    },
+    {
+      "test": "BMP",
+      "location": "ED",
+      "n": 189,
+      "misses": 10,
+      "miss_pct": 5.3,
+      "driver": "in_lab",
+      "driver_pct": 100.0,
+      "by": {
+        "order_to_collect": 0,
+        "transport": 0,
+        "in_lab": 10
+      }
+    },
+    {
+      "test": "CBC",
+      "location": "SURG",
+      "n": 189,
+      "misses": 10,
+      "miss_pct": 5.3,
+      "driver": "order_to_collect",
+      "driver_pct": 60.0,
+      "by": {
+        "order_to_collect": 6,
+        "transport": 1,
+        "in_lab": 3
+      }
+    },
+    {
+      "test": "BMP",
+      "location": "ICU",
+      "n": 123,
+      "misses": 8,
+      "miss_pct": 6.5,
+      "driver": "in_lab",
+      "driver_pct": 62.5,
+      "by": {
+        "order_to_collect": 3,
+        "transport": 0,
+        "in_lab": 5
+      }
+    },
+    {
+      "test": "INR",
+      "location": "MED",
+      "n": 94,
+      "misses": 7,
+      "miss_pct": 7.4,
+      "driver": "order_to_collect",
+      "driver_pct": 57.1,
+      "by": {
+        "order_to_collect": 4,
+        "transport": 1,
+        "in_lab": 2
+      }
+    },
+    {
+      "test": "CBC",
+      "location": "MED",
+      "n": 253,
+      "misses": 6,
+      "miss_pct": 2.4,
+      "driver": "order_to_collect",
+      "driver_pct": 66.7,
+      "by": {
+        "order_to_collect": 4,
+        "transport": 0,
+        "in_lab": 2
+      }
+    },
+    {
+      "test": "INR",
+      "location": "ICU",
+      "n": 65,
+      "misses": 6,
+      "miss_pct": 9.2,
+      "driver": "in_lab",
+      "driver_pct": 100.0,
+      "by": {
+        "order_to_collect": 0,
+        "transport": 0,
+        "in_lab": 6
+      }
+    },
+    {
+      "test": "LACT",
+      "location": "MED",
+      "n": 32,
+      "misses": 5,
+      "miss_pct": 15.6,
+      "driver": "in_lab",
+      "driver_pct": 80.0,
+      "by": {
+        "order_to_collect": 1,
+        "transport": 0,
+        "in_lab": 4
+      }
+    }
+  ],
+  "outliers": [
+    {
+      "accession": "AC001078",
+      "test": "CBC",
+      "priority": "ROUTINE",
+      "location": "SURG",
+      "ordered": "2026-01-15T05:31",
+      "total": 429.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC000500",
+      "test": "BMP",
+      "priority": "ROUTINE",
+      "location": "SURG",
+      "ordered": "2026-01-09T10:01",
+      "total": 308.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC000212",
+      "test": "BMP",
+      "priority": "ROUTINE",
+      "location": "MED",
+      "ordered": "2026-01-06T20:33",
+      "total": 301.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC003064",
+      "test": "BMP",
+      "priority": "ROUTINE",
+      "location": "MED",
+      "ordered": "2026-02-03T10:45",
+      "total": 270.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC002609",
+      "test": "BMP",
+      "priority": "ROUTINE",
+      "location": "SURG",
+      "ordered": "2026-01-29T17:39",
+      "total": 259.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC001555",
+      "test": "BMP",
+      "priority": "ROUTINE",
+      "location": "MED",
+      "ordered": "2026-01-19T22:37",
+      "total": 257.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC001573",
+      "test": "UA",
+      "priority": "ROUTINE",
+      "location": "MED",
+      "ordered": "2026-01-20T06:28",
+      "total": 256.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC001708",
+      "test": "INR",
+      "priority": "ROUTINE",
+      "location": "OPD",
+      "ordered": "2026-01-21T09:01",
+      "total": 256.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC001879",
+      "test": "INR",
+      "priority": "ROUTINE",
+      "location": "SURG",
+      "ordered": "2026-01-22T18:12",
+      "total": 255.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC002646",
+      "test": "BMP",
+      "priority": "ROUTINE",
+      "location": "SURG",
+      "ordered": "2026-01-30T06:51",
+      "total": 251.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC000035",
+      "test": "CBC",
+      "priority": "ROUTINE",
+      "location": "SURG",
+      "ordered": "2026-01-05T08:33",
+      "total": 245.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC001631",
+      "test": "INR",
+      "priority": "ROUTINE",
+      "location": "SURG",
+      "ordered": "2026-01-20T14:00",
+      "total": 243.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC003008",
+      "test": "UA",
+      "priority": "ROUTINE",
+      "location": "MED",
+      "ordered": "2026-02-03T00:27",
+      "total": 240.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC003283",
+      "test": "TROP",
+      "priority": "ROUTINE",
+      "location": "SURG",
+      "ordered": "2026-02-05T10:30",
+      "total": 239.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC000109",
+      "test": "LACT",
+      "priority": "ROUTINE",
+      "location": "MED",
+      "ordered": "2026-01-05T20:55",
+      "total": 229.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC002833",
+      "test": "CBC",
+      "priority": "ROUTINE",
+      "location": "MED",
+      "ordered": "2026-02-01T07:42",
+      "total": 227.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC001559",
+      "test": "TROP",
+      "priority": "ROUTINE",
+      "location": "SURG",
+      "ordered": "2026-01-20T03:13",
+      "total": 225.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC002181",
+      "test": "CBC",
+      "priority": "ROUTINE",
+      "location": "SURG",
+      "ordered": "2026-01-26T04:45",
+      "total": 223.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC001284",
+      "test": "UA",
+      "priority": "ROUTINE",
+      "location": "SURG",
+      "ordered": "2026-01-16T23:37",
+      "total": 221.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC000160",
+      "test": "UA",
+      "priority": "ROUTINE",
+      "location": "OPD",
+      "ordered": "2026-01-06T10:24",
+      "total": 220.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC002394",
+      "test": "LACT",
+      "priority": "ROUTINE",
+      "location": "MED",
+      "ordered": "2026-01-27T22:33",
+      "total": 220.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC002107",
+      "test": "CBC",
+      "priority": "ROUTINE",
+      "location": "MED",
+      "ordered": "2026-01-25T07:17",
+      "total": 217.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC001967",
+      "test": "CBC",
+      "priority": "ROUTINE",
+      "location": "MED",
+      "ordered": "2026-01-23T14:08",
+      "total": 215.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC002361",
+      "test": "CBC",
+      "priority": "ROUTINE",
+      "location": "SURG",
+      "ordered": "2026-01-27T15:45",
+      "total": 215.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC002704",
+      "test": "BMP",
+      "priority": "STAT",
+      "location": "SURG",
+      "ordered": "2026-01-30T15:02",
+      "total": 111.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC001763",
+      "test": "INR",
+      "priority": "STAT",
+      "location": "ED",
+      "ordered": "2026-01-21T17:13",
+      "total": 105.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC002774",
+      "test": "TROP",
+      "priority": "STAT",
+      "location": "SURG",
+      "ordered": "2026-01-31T09:41",
+      "total": 105.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC000731",
+      "test": "INR",
+      "priority": "STAT",
+      "location": "SURG",
+      "ordered": "2026-01-12T04:23",
+      "total": 103.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC002286",
+      "test": "TROP",
+      "priority": "STAT",
+      "location": "ED",
+      "ordered": "2026-01-27T00:33",
+      "total": 99.0,
+      "reason": "above p99",
+      "longest": "transport"
+    },
+    {
+      "accession": "AC001643",
+      "test": "BMP",
+      "priority": "STAT",
+      "location": "MED",
+      "ordered": "2026-01-20T15:59",
+      "total": 95.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC001126",
+      "test": "BMP",
+      "priority": "STAT",
+      "location": "SURG",
+      "ordered": "2026-01-15T12:05",
+      "total": 92.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC000929",
+      "test": "BMP",
+      "priority": "STAT",
+      "location": "MED",
+      "ordered": "2026-01-13T16:59",
+      "total": 91.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC002195",
+      "test": "TROP",
+      "priority": "STAT",
+      "location": "ED",
+      "ordered": "2026-01-26T06:15",
+      "total": 91.0,
+      "reason": "above p99",
+      "longest": "transport"
+    },
+    {
+      "accession": "AC003237",
+      "test": "TROP",
+      "priority": "STAT",
+      "location": "ED",
+      "ordered": "2026-02-05T01:34",
+      "total": 91.0,
+      "reason": "above p99",
+      "longest": "transport"
+    },
+    {
+      "accession": "AC001637",
+      "test": "CBC",
+      "priority": "STAT",
+      "location": "SURG",
+      "ordered": "2026-01-20T14:55",
+      "total": 88.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC002613",
+      "test": "CBC",
+      "priority": "STAT",
+      "location": "MED",
+      "ordered": "2026-01-29T19:23",
+      "total": 81.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC000043",
+      "test": "CBC",
+      "priority": "STAT",
+      "location": "SURG",
+      "ordered": "2026-01-05T09:07",
+      "total": 73.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC000952",
+      "test": "CBC",
+      "priority": "STAT",
+      "location": "MED",
+      "ordered": "2026-01-14T03:33",
+      "total": 73.0,
+      "reason": "above p99",
+      "longest": "order_to_collect"
+    },
+    {
+      "accession": "AC001086",
+      "test": "LACT",
+      "priority": "STAT",
+      "location": "ICU",
+      "ordered": "2026-01-15T06:45",
+      "total": 73.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    },
+    {
+      "accession": "AC002735",
+      "test": "LACT",
+      "priority": "STAT",
+      "location": "ICU",
+      "ordered": "2026-01-30T23:33",
+      "total": 73.0,
+      "reason": "above p99",
+      "longest": "in_lab"
+    }
+  ],
+  "critical": {
+    "limit": 15.0,
+    "overall": {
+      "key": "all",
+      "n": 123,
+      "within": 92,
+      "pct": 74.8,
+      "median": 10.0,
+      "p90": 24.8,
+      "p95": 30.0
+    },
+    "negative": 0,
+    "missing_call": 4,
+    "by_location": [
+      {
+        "key": "ED",
+        "n": 59,
+        "within": 49,
+        "pct": 83.1,
+        "median": 9.0,
+        "p90": 20.0,
+        "p95": 25.0
+      },
+      {
+        "key": "ICU",
+        "n": 21,
+        "within": 19,
+        "pct": 90.5,
+        "median": 8.0,
+        "p90": 14.0,
+        "p95": 16.0
+      },
+      {
+        "key": "MED",
+        "n": 22,
+        "within": 12,
+        "pct": 54.5,
+        "median": 14.0,
+        "p90": 29.9,
+        "p95": 41.4
+      },
+      {
+        "key": "SURG",
+        "n": 11,
+        "within": 9,
+        "pct": 81.8,
+        "median": 13.0,
+        "p90": 21.0,
+        "p95": 26.5
+      },
+      {
+        "key": "OPD",
+        "n": 10,
+        "within": 3,
+        "pct": 30.0,
+        "median": 24.0,
+        "p90": 43.3,
+        "p95": 49.2
+      }
+    ],
+    "by_test": [
+      {
+        "key": "TROP",
+        "n": 47,
+        "within": 41,
+        "pct": 87.2,
+        "median": 9.0,
+        "p90": 18.4,
+        "p95": 19.7
+      },
+      {
+        "key": "BMP",
+        "n": 38,
+        "within": 23,
+        "pct": 60.5,
+        "median": 13.0,
+        "p90": 26.9,
+        "p95": 29.1
+      },
+      {
+        "key": "LACT",
+        "n": 23,
+        "within": 17,
+        "pct": 73.9,
+        "median": 10.0,
+        "p90": 24.0,
+        "p95": 25.0
+      },
+      {
+        "key": "INR",
+        "n": 15,
+        "within": 11,
+        "pct": 73.3,
+        "median": 12.0,
+        "p90": 38.0,
+        "p95": 45.9
+      }
+    ]
+  },
+  "trend": {
+    "center": 86.0,
+    "n": 1359,
+    "points": [
+      {
+        "date": "2026-01-05",
+        "n": 40,
+        "within": 33,
+        "pct": 82.5,
+        "lcl": 69.6,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-06",
+        "n": 44,
+        "within": 40,
+        "pct": 90.9,
+        "lcl": 70.3,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-07",
+        "n": 36,
+        "within": 32,
+        "pct": 88.9,
+        "lcl": 68.7,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-08",
+        "n": 41,
+        "within": 36,
+        "pct": 87.8,
+        "lcl": 69.8,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-09",
+        "n": 41,
+        "within": 38,
+        "pct": 92.7,
+        "lcl": 69.8,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-10",
+        "n": 35,
+        "within": 27,
+        "pct": 77.1,
+        "lcl": 68.4,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-11",
+        "n": 26,
+        "within": 20,
+        "pct": 76.9,
+        "lcl": 65.6,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-12",
+        "n": 49,
+        "within": 42,
+        "pct": 85.7,
+        "lcl": 71.2,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-13",
+        "n": 44,
+        "within": 40,
+        "pct": 90.9,
+        "lcl": 70.3,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-14",
+        "n": 42,
+        "within": 33,
+        "pct": 78.6,
+        "lcl": 70.0,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-15",
+        "n": 46,
+        "within": 36,
+        "pct": 78.3,
+        "lcl": 70.7,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-16",
+        "n": 47,
+        "within": 44,
+        "pct": 93.6,
+        "lcl": 70.8,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-17",
+        "n": 26,
+        "within": 23,
+        "pct": 88.5,
+        "lcl": 65.6,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-18",
+        "n": 27,
+        "within": 26,
+        "pct": 96.3,
+        "lcl": 66.0,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-19",
+        "n": 42,
+        "within": 40,
+        "pct": 95.2,
+        "lcl": 70.0,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-20",
+        "n": 46,
+        "within": 41,
+        "pct": 89.1,
+        "lcl": 70.7,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-21",
+        "n": 41,
+        "within": 32,
+        "pct": 78.0,
+        "lcl": 69.8,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-22",
+        "n": 41,
+        "within": 35,
+        "pct": 85.4,
+        "lcl": 69.8,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-23",
+        "n": 43,
+        "within": 40,
+        "pct": 93.0,
+        "lcl": 70.2,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-24",
+        "n": 37,
+        "within": 32,
+        "pct": 86.5,
+        "lcl": 68.9,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-25",
+        "n": 28,
+        "within": 26,
+        "pct": 92.9,
+        "lcl": 66.4,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-26",
+        "n": 44,
+        "within": 34,
+        "pct": 77.3,
+        "lcl": 70.3,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-27",
+        "n": 45,
+        "within": 36,
+        "pct": 80.0,
+        "lcl": 70.5,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-28",
+        "n": 44,
+        "within": 35,
+        "pct": 79.5,
+        "lcl": 70.3,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-29",
+        "n": 43,
+        "within": 36,
+        "pct": 83.7,
+        "lcl": 70.2,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-30",
+        "n": 40,
+        "within": 34,
+        "pct": 85.0,
+        "lcl": 69.6,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-01-31",
+        "n": 30,
+        "within": 25,
+        "pct": 83.3,
+        "lcl": 67.0,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-02-01",
+        "n": 31,
+        "within": 26,
+        "pct": 83.9,
+        "lcl": 67.3,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-02-02",
+        "n": 36,
+        "within": 32,
+        "pct": 88.9,
+        "lcl": 68.7,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-02-03",
+        "n": 38,
+        "within": 34,
+        "pct": 89.5,
+        "lcl": 69.1,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-02-04",
+        "n": 44,
+        "within": 39,
+        "pct": 88.6,
+        "lcl": 70.3,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-02-05",
+        "n": 37,
+        "within": 35,
+        "pct": 94.6,
+        "lcl": 68.9,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-02-06",
+        "n": 44,
+        "within": 35,
+        "pct": 79.5,
+        "lcl": 70.3,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-02-07",
+        "n": 30,
+        "within": 28,
+        "pct": 93.3,
+        "lcl": 67.0,
+        "ucl": 100.0,
+        "flag": ""
+      },
+      {
+        "date": "2026-02-08",
+        "n": 31,
+        "within": 24,
+        "pct": 77.4,
+        "lcl": 67.3,
+        "ucl": 100.0,
+        "flag": ""
+      }
+    ],
+    "signals": []
+  },
+  "story": {
+    "test": "TROP",
+    "location": "ED",
+    "shift": "night",
+    "priority": "STAT",
+    "date": "2026-01-26",
+    "n_before": 36,
+    "n_after": 23,
+    "pct_before": 94.4,
+    "pct_after": 8.7,
+    "drop": 85.7,
+    "driver": "transport",
+    "driver_before": 6.0,
+    "driver_after": 45.0,
+    "text": "ED STAT TROP ordered on night shift: 94.4% within target before 2026-01-26, 8.7% from then on (36 and 23 specimens). The transport interval rose from a median of 6.0 to 45.0 minutes."
+  }
+}

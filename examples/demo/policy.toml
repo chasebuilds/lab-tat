@@ -1,0 +1,67 @@
+# lab-tat policy. These are LOCAL POLICY EXAMPLES for a made-up lab, not accreditation
+# requirements and not published standards. Edit them to match your own lab.
+
+[policy]
+name = "Example local TAT policy"
+# Timestamps after this moment count as "in the future" (LT006). Leave it out to skip the check.
+as_of = "2026-02-10T00:00"
+# Which stretch a target applies to: total (order to verify), collect_to_verify, or in_lab.
+basis = "total"
+stat_priority = "STAT"
+# An interval longer than this many days is implausible (LT012).
+max_interval_days = 7
+# A specimen is an outlier beyond its test and priority p99, or beyond target times this.
+outlier_multiple = 3
+outlier_percentile = 99
+# Critical value policy: minutes from verification to the phone call.
+critical_call_minutes = 15
+# Story finder: smallest drop (percentage points) and smallest group on each side of the date.
+story_min_drop = 20
+story_min_side = 15
+
+[shifts]
+day = "07:00-15:00"
+evening = "15:00-23:00"
+night = "23:00-07:00"
+
+[locations]
+names = ["ED", "ICU", "MED", "SURG", "OPD"]
+
+[priorities]
+names = ["STAT", "ROUTINE"]
+
+[tests.TROP]
+name = "Troponin I"
+priorities = ["STAT", "ROUTINE"]
+target_minutes = { STAT = 60, ROUTINE = 240 }
+critical_values = true
+
+[tests.BMP]
+name = "Basic metabolic panel"
+priorities = ["STAT", "ROUTINE"]
+target_minutes = { STAT = 60, ROUTINE = 240 }
+critical_values = true
+
+[tests.CBC]
+name = "Complete blood count"
+priorities = ["STAT", "ROUTINE"]
+target_minutes = { STAT = 60, ROUTINE = 240 }
+critical_values = false
+
+[tests.LACT]
+name = "Lactate"
+priorities = ["STAT", "ROUTINE"]
+target_minutes = { STAT = 45, ROUTINE = 180 }
+critical_values = true
+
+[tests.INR]
+name = "Prothrombin time / INR"
+priorities = ["STAT", "ROUTINE"]
+target_minutes = { STAT = 60, ROUTINE = 240 }
+critical_values = true
+
+[tests.UA]
+name = "Urinalysis"
+priorities = ["ROUTINE"]
+target_minutes = { ROUTINE = 240 }
+critical_values = false

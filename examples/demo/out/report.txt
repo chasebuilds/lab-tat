@@ -1,0 +1,89 @@
+lab-tat 0.1.0
+All data is synthetic. Targets are local policy examples, not accreditation requirements.
+
+Policy: Example local TAT policy (basis: total)
+Rows 3616, usable 3569, cancelled 16, flagged rows 37, findings 37 (33 error, 4 warning)
+Within target 3354 of 3569 (94.0%), outliers 40
+
+Story: ED STAT TROP ordered on night shift: 94.4% within target before 2026-01-26, 8.7% from then on (36 and 23 specimens). The transport interval rose from a median of 6.0 to 45.0 minutes.
+
+Intervals in minutes (median / p90 / p95)
+group  order_ med  order_ p90  order_ p95  transp med  transp p90  transp p95  in_lab med  in_lab p90  in_lab p95  total med  total p90  total p95
+all    18.0        58.0        71.6        18.0        39.0        47.0        44.0        88.0        102.0       96.0       163.0      183.0
+
+By test
+test  n     order_to_collect  transport   in_lab        total
+TROP  570   11/51/62.1        9/32/41     27.5/66/79    48/139/157.1
+BMP   905   20/62.6/79        20/40/46.8  53/98.6/120   111/178.6/201.8
+CBC   1011  20/59/74          20/38/47    39/72/82      95/147/167
+LACT  320   13/51/58.2        10/29/36    26.5/74/84.1  48/140.1/163.1
+INR   411   23/60/69          22/43/51.5  57/107/121.5  116/175/199.5
+UA    352   22/55/73          26/45/54    61/96/106.4   117/167.9/191.4
+
+By priority
+priority  n     order_to_collect  transport  in_lab       total
+STAT      1359  10/20/26          7/13/17    22/36/41     41/61/72
+ROUTINE   2210  31/68/81          25/44/52   59/97/112.6  122/176/198
+
+By location
+location  n     order_to_collect  transport     in_lab         total
+ED        1010  10/26/33          7/19/26       24/63.1/79     41/110.1/128
+ICU       507   13/36/47          10/24/29.7    26/65.8/83.4   48/121/139.7
+MED       787   43/78/89          23/41/46      56/96/108.4    130/188/209.7
+SURG      543   43/79/93.8        24/40.8/48.9  55/97.8/116.8  131/187.8/206.7
+OPD       722   15/27/34          30/50.9/59    57/94.9/109    107/149/163
+
+By shift
+shift    n     order_to_collect  transport   in_lab        total
+day      1672  17/55/68          21/40/48.5  47/91/107     101/160.9/179
+evening  1065  16/53/66          14/37/47    38/86/96      79/157/181
+night    832   28/68/84.5        17/38/44    42.5/85/97.5  104/169/195
+
+Percent within target
+test  priority  target  n    within  pct
+TROP  STAT      60      387  341     88.1
+TROP  ROUTINE   240     183  183     100.0
+BMP   STAT      60      323  276     85.4
+BMP   ROUTINE   240     582  571     98.1
+CBC   STAT      60      341  324     95.0
+CBC   ROUTINE   240     670  668     99.7
+LACT  STAT      45      198  145     73.2
+LACT  ROUTINE   180     122  114     93.4
+INR   STAT      60      110  83      75.5
+INR   ROUTINE   240     301  298     99.0
+UA    ROUTINE   240     352  351     99.7
+
+Bottlenecks (interval that drives the misses)
+test  location  n    misses  miss%  driver            driver%
+LACT  ICU       127  35      27.6   in_lab            37.1
+TROP  ED        377  35      9.3    transport         60.0
+BMP   SURG      155  21      13.5   order_to_collect  81.0
+LACT  ED        128  17      13.3   in_lab            70.6
+BMP   MED       252  16      6.3    order_to_collect  56.2
+INR   SURG      99   11      11.1   order_to_collect  72.7
+BMP   ED        189  10      5.3    in_lab            100.0
+CBC   SURG      189  10      5.3    order_to_collect  60.0
+BMP   ICU       123  8       6.5    in_lab            62.5
+INR   MED       94   7       7.4    order_to_collect  57.1
+CBC   MED       253  6       2.4    order_to_collect  66.7
+INR   ICU       65   6       9.2    in_lab            100.0
+LACT  MED       32   5       15.6   in_lab            80.0
+
+Critical calls (verify to call, policy 15 min): 123 called, 74.8% within, median 10, p90 24.8; 4 critical without a call time
+STAT within target: centre 86.0%, 0 control signal(s)
+
+Findings by rule
+rule   severity  count  title
+LT001  error     3      Duplicate accession
+LT002  error     3      Collected before ordered
+LT003  error     3      Received before collected
+LT004  error     2      Verified before received
+LT005  error     4      Missing required timestamp
+LT006  error     3      Timestamp in the future
+LT007  error     3      Unknown test code
+LT008  error     2      Unknown location
+LT009  error     3      Priority not allowed
+LT010  error     3      Unreadable value
+LT011  warning   4      Critical result without call time
+LT012  error     2      Implausible interval
+LT013  error     2      Cancelled specimen with a result

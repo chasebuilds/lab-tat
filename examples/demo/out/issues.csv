@@ -1,0 +1,38 @@
+line,accession,rule,severity,field,text
+113,AC000112,LT005,error,received,received time is missing
+416,AC000414,LT001,error,accession,accession AC000414 appears earlier in the file
+677,AC000675,LT011,warning,called,critical result has no call time
+736,AC000734,LT008,error,location,location CLINIC is not in the policy
+793,AC000791,LT003,error,received,received is before collected
+865,AC000863,LT011,warning,called,critical result has no call time
+1087,AC001085,LT005,error,collected,collected time is missing
+1162,AC001160,LT012,error,collected,ordered to collected is more than 7 days
+1237,AC001235,LT010,error,critical,critical flag 'maybe' is not Y or N
+1247,AC001245,LT002,error,collected,collected is before ordered
+1361,AC001358,LT001,error,accession,accession AC001358 appears earlier in the file
+1388,AC001385,LT005,error,verified,verified time is missing
+1389,AC001386,LT007,error,test,test code TSH is not in the policy
+1399,AC001396,LT002,error,collected,collected is before ordered
+1411,AC001408,LT010,error,verified,'2026-02-30T09:00' is not a real date and time
+1940,AC001937,LT012,error,collected,ordered to collected is more than 7 days
+2028,AC002025,LT005,error,verified,verified time is missing
+2169,AC002166,LT011,warning,called,critical result has no call time
+2262,AC002259,LT002,error,collected,collected is before ordered
+2358,AC002355,LT009,error,priority,priority STAT is not allowed for UA
+2370,AC002367,LT008,error,location,location XRAY is not in the policy
+2409,AC002406,LT013,error,verified,cancelled specimen has a verified time
+2436,AC002432,LT001,error,accession,accession AC002432 appears earlier in the file
+2563,AC002559,LT009,error,priority,priority URGENT is not allowed for BMP
+2839,AC002835,LT011,warning,called,critical result has no call time
+2848,AC002844,LT003,error,received,received is before collected
+2949,AC002945,LT007,error,test,test code TSH is not in the policy
+3032,AC003028,LT003,error,received,received is before collected
+3130,AC003126,LT004,error,verified,verified is before received
+3163,AC003159,LT013,error,verified,cancelled specimen has a verified time
+3199,AC003195,LT004,error,verified,verified is before received
+3217,AC003213,LT010,error,collected,'10:42' is not YYYY-MM-DDTHH:MM
+3250,AC003246,LT009,error,priority,priority STAT is not allowed for UA
+3278,AC003274,LT007,error,test,test code HCG is not in the policy
+3557,AC003553,LT006,error,verified,verified is after the as-of time
+3561,AC003557,LT006,error,verified,verified is after the as-of time
+3572,AC003568,LT006,error,verified,verified is after the as-of time
