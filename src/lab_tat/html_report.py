@@ -29,6 +29,7 @@ EXTRA_CSS = """
 border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
 .vtabs button.on{background:var(--pill-on);color:var(--pill-on-ink)}
 .callout{border-left:4px solid var(--accent);padding:8px 14px;margin:0 0 14px;font-size:14px}
+.chart{overflow-x:auto}.chart svg{display:block;min-width:640px}
 """
 
 JS = """
@@ -75,7 +76,7 @@ def _tile(k: str, v: str, hi: bool = False) -> str:
 
 def _table(headers: list[str], rows: list[list[Any]], left: int = 1,
            ids: list[str] | None = None, table_id: str = "") -> str:
-    head = "".join(f'<th class="{"" if i < left else "n"}">{_e(h)}</th>'
+    head = "".join(f'<th scope="col" class="{"" if i < left else "n"}">{_e(h)}</th>'
                    for i, h in enumerate(headers))
     body = []
     for k, r in enumerate(rows):
@@ -89,8 +90,8 @@ def _table(headers: list[str], rows: list[list[Any]], left: int = 1,
 
 
 def _svg(w: int, h: int, aria: str, body: str) -> str:
-    return (f'<svg viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="{_e(aria)}" '
-            f'xmlns="http://www.w3.org/2000/svg">{body}</svg>')
+    return (f'<div class="chart"><svg viewBox="0 0 {w} {h}" width="100%" role="img" '
+            f'aria-label="{_e(aria)}" xmlns="http://www.w3.org/2000/svg">{body}</svg></div>')
 
 
 def hbar(items: list[tuple[str, float, int]], aria: str, left: int = 112, unit: str = "",
@@ -147,22 +148,22 @@ def legend(parts: tuple[str, ...]) -> str:
         "target</span></div>"
 
 
-def columns(values: list[tuple[str, float]], aria: str, target: float | None) -> str:
-    """Vertical bars (hour of day) with an optional dashed target line."""
+def columns(values: list[tuple[str, float, int]], aria: str, target: float | None) -> str:
+    """Vertical bars (hour of day) with an optional dashed target line; items carry their n."""
     if not values:
         return '<p class="note">Nothing to show.</p>'
     w, h, left, bottom, top_pad = 560, 190, 36, 24, 10
-    peak = max(max(v for _, v in values), target or 0) * 1.1 or 1
+    peak = max(max(v for _, v, _ in values), target or 0) * 1.1 or 1
     plot = h - bottom - top_pad
     step = (w - left - 8) / len(values)
     p = [f'<line class="axis" x1="{left}" x2="{w - 8}" y1="{top_pad + plot}" '
          f'y2="{top_pad + plot}"/>']
-    for i, (label, v) in enumerate(values):
+    for i, (label, v, n) in enumerate(values):
         bh = plot * v / peak
         x = left + i * step
         p.append(f'<rect class="bar b1" x="{x + 2:.1f}" y="{top_pad + plot - bh:.1f}" '
                  f'width="{max(step - 4, 1):.1f}" height="{bh:.1f}" rx="2"><title>{_e(label)}:00 '
-                 f'median {_g(v)} min</title></rect>')
+                 f'median {_g(v)} min, n {n}</title></rect>')
         if i % 3 == 0:
             p.append(f'<text class="muted" x="{x + step / 2:.1f}" y="{h - 8}" '
                      f'text-anchor="middle">{_e(label)}</text>')
@@ -232,21 +233,31 @@ def to_html(an: Analysis) -> str:
     t, pol = an.totals, an.policy
     parts = BASES[pol.basis]
     stat = pol.stat_priority
+    # One median tile per priority: a pooled STAT plus routine median describes no specimen.
     tiles = "".join([
-        _tile("Specimens", f"{t['rows']:,}"), _tile("Analyzed", f"{t['usable']:,}"),
-        _tile("Within target", f"{t['pct_within']}%", True),
-        _tile("Median total", f"{_g(an.overall['total']['median'])} min"),
-        _tile("p90 total", f"{_g(an.overall['total']['p90'])} min"),
+        _tile("Rows in file", f"{t['rows']:,}"), _tile("Analyzed", f"{t['usable']:,}"),
+        _tile("Within target, all", f"{t['pct_within']}%", True),
+        *(_tile(f"{b['key']} median / p90", f"{_g(b['total']['median'])} / "
+                f"{_g(b['total']['p90'])} min") for b in an.breakdowns["priority"]),
         _tile("Outliers", str(t["outliers"])), _tile("Cancelled", str(t["cancelled"])),
-        _tile("Findings", str(t["issues"]), True), _tile("Flagged rows", str(t["flagged_rows"]))])
+        _tile("Findings", str(t["issues"]), True),
+        _tile("Rows with a finding", str(t["flagged_rows"]))])
+    split = (f'<p class="note">{t["rows"]:,} rows: {t["usable"]:,} analyzed and '
+             f'{t["left_out"]:,} left out (cancelled, or with an error finding). '
+             f'{t["error_rows"]:,} rows have an error and {t["cancelled"]:,} are cancelled; '
+             "a row can be both. Warnings do not leave a row out. Within target: "
+             f'{t["within_target"]:,} of {t["with_target"]:,} analyzed specimens, '
+             "all priorities. Median and p90 tiles are total minutes, order to verify.</p>")
     story = (f'<p class="callout"><b>Story found.</b> {_e(an.story["text"])}</p>'
              if an.story else '<p class="note">No sustained drop found by the story finder.</p>')
-    tgt_items = [(f'{x["test"]} {x["priority"][:4]}', x["pct"], 2 if x["pct"] >= 90 else
+    tgt_items = [(f'{x["test"]} {x["priority"]}', x["pct"], 2 if x["pct"] >= 90 else
                   3 if x["pct"] >= 80 else 4) for x in an.targets]
+    # About 8 px per 12 px capital, so the longest label (e.g. "LACT ROUTINE") fits whole.
+    tgt_left = max([100] + [16 + 8 * len(lab) for lab, _, _ in tgt_items])
     stat_recs = [r for r in an.recs if r.priority == stat]
     stat_rows = [(b["key"], _bm(b, parts), pol.target(b["key"], stat))
                  for b in breakdown(stat_recs, "test", list(pol.tests))]
-    hour_rows = [(b["key"], b["total"]["median"])
+    hour_rows = [(b["key"], b["total"]["median"], b["n"])
                  for b in breakdown(stat_recs, "hour", [f"{h:02d}" for h in range(24)])]
     dbuttons = "".join(f'<button class="{"on" if i == 0 else ""}" data-d="{d}">{d}</button>'
                        for i, d in enumerate(DIMENSIONS))
@@ -272,7 +283,9 @@ def to_html(an: Analysis) -> str:
         _tile("Median call", f'{_g(c["overall"]["median"])} min'),
         _tile("p90 call", f'{_g(c["overall"]["p90"])} min'),
         _tile("No call time", str(c["missing_call"]), True)])
-    ct_head = ["", "Called", "Within", "Pct", "Median", "p90", "p95"]
+    ct_head = ["Called", "Within", "Pct", "Median", "p90", "p95"]
+    neg = (f' {c["negative"]} call time(s) before verification are left out.'
+           if c["negative"] else "")
     ct_loc = [[x["key"], x["n"], x["within"], f'{x["pct"]}%', x["median"], x["p90"], x["p95"]]
               for x in c["by_location"]]
     ct_test = [[x["key"], x["n"], x["within"], f'{x["pct"]}%', x["median"], x["p90"], x["p95"]]
@@ -292,11 +305,12 @@ def to_html(an: Analysis) -> str:
             f'{_e(pol.name)}, lab-tat {__version__}</div></div><nav>{nav}'
             '<button id="theme" type="button">Theme</button></nav></header>')
     sections = f"""
-<section id="overview"><div class="panel"><h2>Overview</h2><div class="tiles">{tiles}</div></div>
+<section id="overview"><div class="panel"><h2>Overview</h2>{split}<div class="tiles">{tiles}</div>
+</div>
 <div class="panel"><h2>Story</h2>{story}</div>
 <div class="panel"><h2>Percent within target</h2><p class="note">Target basis: {_e(pol.basis)}.
 Targets are local policy examples, not accreditation requirements.</p>
-{hbar(tgt_items, "Percent within target by test and priority", 100, "%", 100)}</div>
+{hbar(tgt_items, "Percent within target by test and priority", tgt_left, "%", 100)}</div>
 <div class="panel"><h2>{_e(stat)} median minutes by test</h2>
 {stack(stat_rows, parts, f"{stat} median interval minutes by test")}{legend(parts)}</div>
 </section>
@@ -322,10 +336,11 @@ p{_g(pol.outlier_percentile)} or {_g(pol.outlier_multiple)} x target. Longest 25
 {_table(["Accession", "Test", "Priority", "Location", "Ordered", "Total", "Longest", "Reason"],
         out_rows, 5)}</div></section>
 <section id="critical" hidden><div class="panel"><h2>Critical value calls</h2>
-<p class="note">Verify to call, policy example {_g(c["limit"])} minutes.</p>
+<p class="note">Verify to call, policy example {_g(c["limit"])} minutes. Analyzed specimens
+only.{_e(neg)}</p>
 <div class="tiles">{ct_tiles}</div></div>
-<div class="panel"><h2>By location</h2>{_table(ct_head, ct_loc, 1)}</div>
-<div class="panel"><h2>By test</h2>{_table(ct_head, ct_test, 1)}</div></section>
+<div class="panel"><h2>By location</h2>{_table(["Location", *ct_head], ct_loc, 1)}</div>
+<div class="panel"><h2>By test</h2>{_table(["Test", *ct_head], ct_test, 1)}</div></section>
 <section id="trend" hidden><div class="panel"><h2>{_e(stat)} within target, daily</h2>
 <p class="note">p-chart: centre {tr["center"]}% over {tr["n"]} specimens, limits at 3 sigma for
 each day's count. Days outside the limits: {_e(sig)}.</p>

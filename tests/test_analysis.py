@@ -319,3 +319,28 @@ def test_make_rec_round_trip():
 def test_cancelled_are_counted_not_analysed():
     an = run([mk(status="cancelled", verified=""), mk(acc="B")])
     assert an.totals["cancelled"] == 1 and an.totals["usable"] == 1
+
+
+def test_missing_call_counts_only_analyzed_specimens():
+    # A critical row with no call time that is also out of order (LT002) is left out of the
+    # analysis, so it must not appear in "no call time" next to the analyzed "called" count.
+    rows = [mk(acc="A", critical="Y", call=5), mk(acc="B", critical="Y", c=-4),
+            mk(acc="C", critical="Y")]
+    c = run(rows).critical
+    assert c["overall"]["n"] == 1 and c["missing_call"] == 1
+
+
+def test_outlier_percentile_uses_the_target_basis():
+    pol = replace(POLICY, basis="in_lab")
+    rows = many(25, v=30) + [mk(acc="X", c=100, v=30)]
+    assert run(rows, pol).outliers == []
+    rows = many(25, v=30) + [mk(acc="X", v=90)]
+    assert [o["accession"] for o in run(rows, pol).outliers] == ["X"]
+
+
+def test_totals_split_rows_into_analyzed_and_left_out():
+    rows = [mk(), mk(acc="B", test="TSH"), mk(acc="C", status="cancelled", verified=""),
+            mk(acc="D", status="cancelled"), mk(acc="E", critical="Y")]
+    t = run(rows).totals
+    assert t["usable"] == 2 and t["left_out"] == 3 and t["error_rows"] == 2
+    assert t["cancelled"] == 2 and t["flagged_rows"] == 3

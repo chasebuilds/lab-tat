@@ -89,13 +89,15 @@ matched case-insensitively against the policy.
 | in_lab | verified minus received |
 | total | verified minus ordered |
 | within target | the policy basis (total by default, or `collect_to_verify`, or `in_lab`) is less than or equal to the target minutes |
-| hour of day, shift | taken from the order time; shifts are set in the policy and must cover the day exactly once |
+| hour of day, shift, date | taken from the order time; shifts are set in the policy and must cover the day exactly once. The daily chart and the story use the order's calendar date, so a night shift that crosses midnight is split across two dates |
+| clock | timestamps are local wall-clock times with no time zone. An interval that crosses a daylight saving change is off by an hour; convert to one zone or UTC before loading |
+| specimen | one row is one specimen. A repeated accession is flagged (`LT001`) and only the first row is used. Add-on tests and redraws are not linked to their original order: each is its own row with its own times |
 | percentile | linear interpolation between the closest ranks (R type 7, NumPy default, Excel PERCENTILE.INC): position `h = (n - 1) * p / 100`, value `x[floor(h)] + (h - floor(h)) * (x[floor(h) + 1] - x[floor(h)])` |
-| outlier | a specimen above its test and priority p99 (needs 20 or more specimens in the group) or above the target times the policy multiple |
+| outlier | a specimen whose target-basis time is above its test and priority p99 (needs 20 or more specimens in the group) or above the target times the policy multiple |
 | bottleneck | each missed specimen is blamed on the interval with the largest excess over that interval's median for the same test and priority; the table shows the most blamed interval per test and location (5 or more misses) |
 | control chart | a p-chart of daily STAT percent within target: centre line is the overall share, limits are 3 binomial sigmas for each day's count |
 | story | the STAT test, location and shift with the biggest drop in percent within target across one date, with at least 15 specimens on each side and a drop of at least 20 points |
-| critical call time | called minus verified, compared with the policy limit |
+| critical call time | called minus verified, compared with the policy limit, over analyzed specimens only. A call logged before verification is left out and counted separately |
 
 A row with any finding other than `LT011` is left out of the statistics, because its timestamps
 or labels cannot be trusted. It still appears in `issues.csv` and on the Issues tab.

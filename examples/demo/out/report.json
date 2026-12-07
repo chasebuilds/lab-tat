@@ -9,6 +9,8 @@
     "usable": 3569,
     "cancelled": 16,
     "flagged_rows": 37,
+    "error_rows": 33,
+    "left_out": 47,
     "issues": 37,
     "errors": 33,
     "warnings": 4,

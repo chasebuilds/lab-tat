@@ -127,14 +127,14 @@ def target_totals(recs: list[Rec], policy: Policy, dim: str) -> list[dict]:
 def outliers(recs: list[Rec], policy: Policy) -> list[dict]:
     groups: dict[tuple[str, str], list[float]] = defaultdict(list)
     for r in recs:
-        groups[(r.test, r.priority)].append(r.total)
+        groups[(r.test, r.priority)].append(r.basis(policy.basis))
     p99 = {k: percentile(v, policy.outlier_percentile) for k, v in groups.items()
            if len(v) >= MIN_P99_GROUP}
     out = []
     for r in recs:
         why = []
         cut = p99.get((r.test, r.priority))
-        if cut is not None and r.total > cut:
+        if cut is not None and r.basis(policy.basis) > cut:
             why.append(f"above p{policy.outlier_percentile:g}")
         t = policy.target(r.test, r.priority)
         if t is not None and r.basis(policy.basis) > t * policy.outlier_multiple:
@@ -187,8 +187,14 @@ def bottlenecks(recs: list[Rec], policy: Policy) -> list[dict]:
     return out
 
 
-def critical_calls(recs: list[Rec], policy: Policy, missing: int) -> dict:
+def critical_calls(recs: list[Rec], policy: Policy) -> dict:
+    """Verify-to-call minutes for usable critical results.
+
+    Every count here comes from the same usable specimens, so "called" and "no call time" are
+    parts of one total; a critical row left out for another finding is in neither.
+    """
     crit = [r for r in recs if r.critical and r.call is not None]
+    missing = sum(r.critical and r.call is None for r in recs)
     good = [r for r in crit if (r.call or 0) >= 0]
     limit = policy.critical_call_minutes
 
@@ -311,15 +317,14 @@ def analyze(ds: Dataset, policy: Policy) -> Analysis:
              "hour": [f"{h:02d}" for h in range(24)]}
     tgt = target_rows(recs, policy)
     outs = outliers(recs, policy)
-    rule_counts: dict[str, int] = defaultdict(int)
-    for i in ds.issues:
-        rule_counts[i.rule] += 1
     cancelled = sum(r.status == "cancelled" for r in ds.rows)
     flagged = len({i.line for i in ds.issues})
+    error_rows = len(ds.blocked)
     within = sum(t["within"] for t in tgt)
     n_t = sum(t["n"] for t in tgt)
     totals = {"rows": len(ds.rows), "usable": len(recs), "cancelled": cancelled,
-              "flagged_rows": flagged, "issues": len(ds.issues),
+              "flagged_rows": flagged, "error_rows": error_rows,
+              "left_out": len(ds.rows) - len(recs), "issues": len(ds.issues),
               "errors": sum(i.severity == "error" for i in ds.issues),
               "warnings": sum(i.severity == "warning" for i in ds.issues),
               "within_target": within, "with_target": n_t, "pct_within": pct(within, n_t),
@@ -330,5 +335,5 @@ def analyze(ds: Dataset, policy: Policy) -> Analysis:
         policy, ds, recs, totals, {d: breakdown(recs, d, order[d]) for d in DIMENSIONS},
         interval_summary(recs), tgt, target_totals(recs, policy, "location"),
         target_totals(recs, policy, "shift"), outs, bottlenecks(recs, policy),
-        critical_calls(recs, policy, rule_counts.get("LT011", 0)), trend(recs, policy),
+        critical_calls(recs, policy), trend(recs, policy),
         find_story(recs, policy))

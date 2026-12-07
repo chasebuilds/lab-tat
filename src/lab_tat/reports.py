@@ -89,7 +89,9 @@ def to_text(an: Analysis) -> str:
     out.append(f"Critical calls (verify to call, policy {c['limit']:g} min): "
                f"{c['overall']['n']} called, {c['overall']['pct']}% within, median "
                f"{c['overall']['median']:g}, p90 {c['overall']['p90']:g}; "
-               f"{c['missing_call']} critical without a call time")
+               f"{c['missing_call']} critical without a call time"
+               + (f", {c['negative']} called before verification (left out)"
+                  if c["negative"] else ""))
     tr = an.trend
     out.append(f"STAT within target: centre {tr['center']}%, {len(tr['signals'])} control "
                "signal(s)" + (": " + ", ".join(tr["signals"]) if tr["signals"] else ""))

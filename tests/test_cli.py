@@ -154,9 +154,14 @@ def test_as_of_flag_bad_value(tmp_path, capsys):
 
 
 def test_python_dash_m_entry_point():
+    import os
     import subprocess
     import sys
+    from pathlib import Path
 
+    src = str(Path(__file__).resolve().parents[1] / "src")
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(
+        p for p in (src, os.environ.get("PYTHONPATH")) if p)}
     r = subprocess.run([sys.executable, "-m", "lab_tat", "rules"], capture_output=True, text=True,
-                       check=False)
+                       check=False, env=env)
     assert r.returncode == 0 and "LT013" in r.stdout

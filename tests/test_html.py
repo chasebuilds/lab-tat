@@ -147,7 +147,7 @@ def test_stack_segments_and_target():
 
 
 def test_columns_bars():
-    assert columns([("00", 5), ("01", 7)], "t", 6).count("<rect") == 2
+    assert columns([("00", 5, 3), ("01", 7, 4)], "t", 6).count("<rect") == 2
     assert "Nothing to show" in columns([], "t", None)
 
 
@@ -167,3 +167,58 @@ def test_report_is_deterministic():
 
     p = default_policy()
     assert to_html(analyze(load_text(orders_csv(), p), p)) == HTML
+
+
+def _small_report():
+    from helpers import mk, run
+    rows = [mk(acc=f"S{i}") for i in range(3)] + [mk(acc=f"R{i}", priority="ROUTINE", v=120)
+                                                  for i in range(3)]
+    rows.append(mk(acc="K", critical="Y", call=-2))
+    return to_html(run(rows))
+
+
+def test_every_table_header_has_scope():
+    out = _small_report()
+    for doc in (out, HTML):
+        assert len(re.findall(r"<th[ >]", doc)) == doc.count('<th scope="col"') > 0
+
+
+def test_no_empty_table_headers():
+    assert not re.search(r"<th[^>]*></th>", _small_report())
+    assert not re.search(r"<th[^>]*></th>", HTML)
+
+
+def test_every_chart_sits_in_its_own_scroller():
+    for doc in (_small_report(), HTML):
+        assert doc.count("<svg") == doc.count('<div class="chart"><svg')
+    assert ".chart{overflow-x:auto}.chart svg{display:block;min-width:640px}" in HTML
+
+
+def test_overview_tiles_split_by_priority_not_pooled():
+    out = _small_report()
+    assert ">STAT median / p90<" in out and ">ROUTINE median / p90<" in out
+    assert ">Median total<" not in out and ">Specimens<" not in out
+    assert ">Rows in file<" in out and "left out" in out
+
+
+def test_calls_before_verification_are_disclosed():
+    assert "1 call time(s) before verification are left out." in _small_report()
+
+
+def test_hour_bars_carry_n():
+    assert "n 1</title>" in columns([("05", 40, 1)], "t", None)
+
+
+def test_text_report_discloses_calls_before_verification():
+    from helpers import mk, run
+
+    from lab_tat.reports import to_text
+    assert "1 called before verification (left out)" in to_text(run([mk(critical="Y", call=-2)]))
+
+
+def test_target_chart_shows_full_priority_and_fits_it():
+    labels = re.findall(r'<text class="muted" x="(\d+)" y="\d+" text-anchor="end">'
+                        r'([A-Z]+ ROUTINE)</text>', HTML)
+    assert labels and " ROUT<" not in HTML
+    for x, lab in labels:
+        assert int(x) >= 7.5 * len(lab), lab
